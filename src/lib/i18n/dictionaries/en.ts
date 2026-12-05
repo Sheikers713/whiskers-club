@@ -36,7 +36,7 @@ const en = {
     menu: "Menu",
   },
   home: {
-    heroTitle: "Not a ninth life, a second chance.",
+    heroTitle: "Not just for a day, all the way home.",
     heroText:
       "Behind each of our cats is a story that could have ended very differently. We give these stories a continuation. You can help us write the next chapter.",
     heroCta: "Become part of the rescue",
