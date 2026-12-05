@@ -26,19 +26,19 @@
    cp .env.example .env.production
    ```
 3. Заполните `.env.production` (что значит каждое поле, описано ниже и в самом файле).
-4. В Cloudflare Zero Trust создайте туннель (Networks → Tunnels → Create, тип Cloudflared), скопируйте токен в `CLOUDFLARE_TUNNEL_TOKEN` и добавьте Public Hostname: `whiskers.guitarcustom.shop` → `HTTP` → `app:3000`. Для этого домен `guitarcustom.shop` должен обслуживаться DNS Cloudflare.
+4. В Cloudflare Zero Trust создайте туннель (Networks → Tunnels → Create, тип Cloudflared), скопируйте токен в `CLOUDFLARE_TUNNEL_TOKEN` и добавьте Public Hostname: `whiskers-club.com` → `HTTP` → `app:3000`. Для этого домен `whiskers-club.com` должен обслуживаться DNS Cloudflare.
 5. Запустите:
    ```bash
    docker compose --env-file .env.production -p whiskers up -d --build
    ```
-6. Откройте `https://whiskers.guitarcustom.shop/admin` и войдите как `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Остальных админов приглашайте из раздела «Пользователи».
+6. Откройте `https://whiskers-club.com/admin` и войдите как `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Остальных админов приглашайте из раздела «Пользователи».
 
 ### Staging
 
 Тот же файл, другой проект и другие настройки. У staging своя база, свои файлы, свой туннель и свой каталог бэкапов.
 
 ```bash
-cp .env.example .env.staging   # APP_URL=https://whiskers-staging.guitarcustom.shop, APP_PORT=3001,
+cp .env.example .env.staging   # APP_URL=https://staging.whiskers-club.com, APP_PORT=3001,
                                # свой POSTGRES_PASSWORD, свой туннель, RESTIC_REPOSITORY=.../staging,
                                # ALLOW_INDEXING=false (иначе поисковики проиндексируют копию сайта)
 docker compose --env-file .env.staging -p whiskers-staging up -d --build

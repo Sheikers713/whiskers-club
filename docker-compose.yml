@@ -93,7 +93,7 @@ services:
       migrate: { condition: service_completed_successfully }
 
   # Cloudflare Tunnel: no open ports on the office router. The public hostname
-  # (whiskers.guitarcustom.shop -> http://app:3000) is set in the Cloudflare dashboard.
+  # (whiskers-club.com -> http://app:3000) is set in the Cloudflare dashboard.
   tunnel:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
