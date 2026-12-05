@@ -73,8 +73,6 @@ const ru: Dictionary = {
     save: "Сохранить QR-код",
     recipient: "Получатель",
     account: "Счёт",
-    purpose: "Назначение платежа",
-    reference: "Модель и номер (poziv na broj)",
   },
   help: {
     title: "Как помочь",

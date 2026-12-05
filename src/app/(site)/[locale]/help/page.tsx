@@ -32,12 +32,19 @@ export default async function HelpPage({ params, searchParams }: PageProps<"/[lo
       <section id="donate" className="mt-8 scroll-mt-24">
         <h2 className="text-2xl font-bold">{dict.help.donateTitle}</h2>
         <p className="mt-2 max-w-3xl text-ink-soft">{dict.help.donateText}</p>
-        {ipsReady(settings) && (
-          <div className="mt-6 rounded-[var(--radius-card)] bg-paper p-5 ring-1 ring-line card-shadow md:max-w-[calc(50%-0.5rem)]">
-            <IpsDonate target={target} catName={forCat?.name} settings={settings} locale={locale} dict={dict} />
+        {ipsReady(settings) ? (
+          // QR box on the left, the other methods stacked on the right: on a
+          // laptop screen every way to pay fits without scrolling. The bank
+          // method with the IPS account is skipped, the QR box already has it.
+          <div className="mt-6 grid items-start gap-4 lg:grid-cols-2">
+            <div className="rounded-[var(--radius-card)] bg-paper p-5 ring-1 ring-line card-shadow">
+              <IpsDonate target={target} catName={forCat?.name} settings={settings} locale={locale} dict={dict} />
+            </div>
+            <PaymentMethods locale={locale} dict={dict} skipAccount={settings.ips.account} compact />
           </div>
+        ) : (
+          <PaymentMethods locale={locale} dict={dict} />
         )}
-        <PaymentMethods locale={locale} dict={dict} />
       </section>
       <div className="mt-12 grid gap-4 md:grid-cols-3">
         {[

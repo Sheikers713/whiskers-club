@@ -74,8 +74,6 @@ const sr: Dictionary = {
     save: "Sačuvaj QR kod",
     recipient: "Primalac",
     account: "Račun",
-    purpose: "Svrha uplate",
-    reference: "Model i poziv na broj",
   },
   help: {
     title: "Kako pomoći",

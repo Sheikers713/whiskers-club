@@ -71,8 +71,6 @@ const en = {
     save: "Save the QR code",
     recipient: "Recipient",
     account: "Account",
-    purpose: "Purpose",
-    reference: "Model and reference (poziv na broj)",
   },
   help: {
     title: "How to help",
