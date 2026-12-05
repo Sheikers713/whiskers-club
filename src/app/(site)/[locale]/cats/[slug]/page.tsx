@@ -20,6 +20,7 @@ import { CuratorCard } from "@/components/site/CuratorCard";
 import { IpsQrPicker } from "@/components/site/IpsQrPicker";
 import { IPS_AMOUNTS } from "@/lib/ips";
 import { ipsReady } from "@/lib/ips-donation";
+import { jsonLd, pageMeta, siteUrl } from "@/lib/seo";
 
 // The cat page lists only the latest expenses; the rest open on demand.
 const EXPENSES_SHOWN = 5;
@@ -30,18 +31,17 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cats/[sl
   const data = await getPublicCat(slug);
   if (!data) return {};
   const { cat } = data;
+  const dict = getDictionary(locale);
   const name = t(cat.name, locale, cat.originalLocale);
-  const description = t(cat.summary, locale, cat.originalLocale);
-  return {
-    title: name,
+  const summary = t(cat.summary, locale, cat.originalLocale).replace(/\s+/g, " ").trim();
+  const description = summary
+    ? summary.length > 160 ? `${summary.slice(0, 157).replace(/\s+\S*$/, "")}…` : summary
+    : fmt(dict.seo.catDescription, { name });
+  return pageMeta(locale, `/cats/${slug}`, {
+    title: fmt(dict.seo.catTitle, { name }),
     description,
-    alternates: { languages: { en: `/en/cats/${slug}`, ru: `/ru/cats/${slug}`, sr: `/sr/cats/${slug}` } },
-    openGraph: {
-      title: name,
-      description,
-      images: cat.cover?.storageKey ? [{ url: photoUrl(cat.cover.storageKey, 1200) }] : undefined,
-    },
-  };
+    images: cat.cover?.storageKey ? [photoUrl(cat.cover.storageKey, 1200)] : undefined,
+  });
 }
 
 function tri(v: TriState, d: Dictionary) {
@@ -127,8 +127,21 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
     </li>
   );
 
+  // Breadcrumbs for search results: Whiskers Club › Cats › name.
+  const base = siteUrl();
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Whiskers Club", item: `${base}/${locale}` },
+      { "@type": "ListItem", position: 2, name: dict.nav.cats, item: `${base}/${locale}/cats` },
+      { "@type": "ListItem", position: 3, name, item: `${base}/${locale}/cats/${cat.slug}` },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }} />
       <Link href={`/${locale}/cats`} className="font-medium text-brick hover:underline">
         ‹ {dict.cat.back}
       </Link>
