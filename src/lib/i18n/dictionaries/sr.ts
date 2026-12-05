@@ -39,7 +39,7 @@ const sr: Dictionary = {
     menu: "Meni",
   },
   home: {
-    heroTitle: "Ne deveti život, već druga šansa.",
+    heroTitle: "Spasavamo ne na jedan dan, već do doma.",
     heroText:
       "Iza svake naše mačke krije se priča koja je mogla da se završi sasvim drugačije. Mi tim pričama dajemo nastavak. Vi možete da nam pomognete da napišemo sledeće poglavlje.",
     heroCta: "Postani deo spasavanja",
