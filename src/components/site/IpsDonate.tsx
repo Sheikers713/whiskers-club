@@ -1,27 +1,25 @@
 import type { Locale } from "@/lib/i18n/config";
 import { fmt, type Dictionary } from "@/lib/i18n/dictionary";
 import { IPS_AMOUNTS } from "@/lib/ips";
-import { formatAccount, formatReference, ipsReady, type IpsTarget } from "@/lib/ips-donation";
+import { formatAccount, ipsReady, type IpsTarget } from "@/lib/ips-donation";
 import type { SiteSettings } from "@/lib/settings";
 import { CopyButton } from "./CopyButton";
 import { IpsQrPicker } from "./IpsQrPicker";
 
 /**
  * «IPS skeniraj» box: a QR code for an RSD transfer from any Serbian bank app,
- * plus the same details to type in by hand. The reference names the cat, so
- * the transfer can be matched to it on the bank statement.
+ * plus the recipient and account to type in by hand. The purpose and the
+ * reference that name the cat travel inside the QR only: shown as text they
+ * were noise for people paying by hand.
  */
 export function IpsDonate({ target, catName, settings, locale, dict }: { target: IpsTarget; catName?: string; settings: SiteSettings; locale: Locale; dict: Dictionary }) {
   if (!ipsReady(settings)) return null;
   const d = dict.ips;
   const account = formatAccount(settings.ips.account);
-  const ref = formatReference(target.reference);
   // [label, shown, copied]
   const rows: [string, string, string | null][] = [
     [d.recipient, settings.ips.recipient.replace(/\n/g, ", "), null],
     [d.account, account, settings.ips.account],
-    [d.purpose, target.purpose, null],
-    [d.reference, `${ref.model} · ${ref.number}`, ref.number],
   ];
   return (
     <div>

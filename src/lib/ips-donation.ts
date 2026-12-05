@@ -2,7 +2,7 @@ import "server-only";
 import type { Locale } from "./i18n/config";
 import { db } from "./db";
 import { t } from "./i18n/localized";
-import { GENERAL_PURPOSE, GENERAL_REFERENCE, catPurpose, catReference, ipsPayload, isValidAccount, model97 } from "./ips";
+import { GENERAL_PURPOSE, GENERAL_REFERENCE, catPurpose, catReference, ipsPayload, isValidAccount } from "./ips";
 import { publicCatWhere } from "./queries/cats";
 import type { SiteSettings } from "./settings";
 
@@ -46,10 +46,4 @@ export function payloadFor(settings: SiteSettings, target: IpsTarget, amountRsd:
 /** "265-0000007002560-05", as banks print it. */
 export function formatAccount(account: string): string {
   return `${account.slice(0, 3)}-${account.slice(3, 16)}-${account.slice(16)}`;
-}
-
-/** "97 35-10012", as typed into a payment form: model, then the number. */
-export function formatReference(reference: string): { model: string; number: string } {
-  const full = model97(reference);
-  return { model: "97", number: full.slice(2) };
 }
