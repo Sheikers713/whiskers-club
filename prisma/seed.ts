@@ -38,10 +38,11 @@ const filters: Array<{
   statusKeys?: string[];
   flagKeys?: string[];
   requireActiveCampaign?: boolean;
+  isEnabled?: boolean;
 }> = [
   { key: "all", label: { en: "All cats", ru: "Все", sr: "Sve" } },
-  { key: "looking", label: { en: "Looking for a home", ru: "Ищут дом", sr: "Traže dom" }, flagKeys: ["looking_for_home"] },
-  { key: "fundraising", label: { en: "Need help", ru: "Нужна помощь", sr: "Potrebna pomoć" }, requireActiveCampaign: true },
+  { key: "looking", label: { en: "Looking for a home", ru: "Ищут дом", sr: "Traže dom" }, statusKeys: ["ready", "treatment"] },
+  { key: "fundraising", label: { en: "Need help", ru: "Нужна помощь", sr: "Potrebna pomoć" }, requireActiveCampaign: true, isEnabled: false },
   { key: "treatment", label: { en: "In treatment", ru: "На лечении", sr: "Na lečenju" }, statusKeys: ["treatment"] },
   { key: "foster", label: { en: "Foster care", ru: "Передержка", sr: "Privremeni dom" }, flagKeys: ["foster"] },
   { key: "happy", label: { en: "Happy endings", ru: "Нашли дом", sr: "Srećni krajevi" }, statusGroups: ["ADOPTED"] },
@@ -83,6 +84,7 @@ async function main() {
         statusKeys: f.statusKeys ?? [],
         flagKeys: f.flagKeys ?? [],
         requireActiveCampaign: f.requireActiveCampaign ?? false,
+        isEnabled: f.isEnabled ?? true,
       },
     });
   }
