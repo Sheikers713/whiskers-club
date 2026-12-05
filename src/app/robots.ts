@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
 export default function robots(): MetadataRoute.Robots {
   if (!indexingAllowed()) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/files", "/*/cats/*/adopt"] },
+    // Application forms are not blocked here: crawlers must open them to see their noindex.
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/files"] },
     sitemap: `${siteUrl()}/sitemap.xml`,
-    host: siteUrl(),
   };
 }

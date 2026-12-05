@@ -39,7 +39,8 @@
 
 ```bash
 cp .env.example .env.staging   # APP_URL=https://whiskers-staging.guitarcustom.shop, APP_PORT=3001,
-                               # свой POSTGRES_PASSWORD, свой туннель, RESTIC_REPOSITORY=.../staging
+                               # свой POSTGRES_PASSWORD, свой туннель, RESTIC_REPOSITORY=.../staging,
+                               # ALLOW_INDEXING=false (иначе поисковики проиндексируют копию сайта)
 docker compose --env-file .env.staging -p whiskers-staging up -d --build
 ```
 

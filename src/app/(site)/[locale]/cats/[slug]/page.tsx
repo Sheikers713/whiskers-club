@@ -20,7 +20,7 @@ import { CuratorCard } from "@/components/site/CuratorCard";
 import { IpsQrPicker } from "@/components/site/IpsQrPicker";
 import { IPS_AMOUNTS } from "@/lib/ips";
 import { ipsReady } from "@/lib/ips-donation";
-import { pageMeta } from "@/lib/seo";
+import { jsonLd, pageMeta, siteUrl } from "@/lib/seo";
 
 // The cat page lists only the latest expenses; the rest open on demand.
 const EXPENSES_SHOWN = 5;
@@ -127,8 +127,21 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
     </li>
   );
 
+  // Breadcrumbs for search results: Whiskers Club › Cats › name.
+  const base = siteUrl();
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Whiskers Club", item: `${base}/${locale}` },
+      { "@type": "ListItem", position: 2, name: dict.nav.cats, item: `${base}/${locale}/cats` },
+      { "@type": "ListItem", position: 3, name, item: `${base}/${locale}/cats/${cat.slug}` },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }} />
       <Link href={`/${locale}/cats`} className="font-medium text-brick hover:underline">
         ‹ {dict.cat.back}
       </Link>
