@@ -73,6 +73,12 @@ JOIN barich_cats b ON b.slug = c."slug"
 JOIN "CatFlag" f ON f."key" = 'barich'
 ON CONFLICT DO NOTHING;
 
+-- Approximate ages as of 17 December 2026: Garfield about 5 years, the rest
+-- about 2.5 years (birthDateExact stays false, so the site shows them as approximate).
+UPDATE "Cat" SET "birthDate" = CASE WHEN "slug" = 'barich-garfild' THEN DATE '2021-12-17' ELSE DATE '2024-06-17' END
+WHERE "slug" IN ('barich-tigr', 'barich-persik', 'barich-garfild', 'barich-kapuchino', 'barich-zhuti')
+  AND "birthDate" IS NULL;
+
 -- Žuti waits for his FIV and FeLV results.
 UPDATE "Cat" SET "fiv" = 'PENDING', "felv" = 'PENDING'
 WHERE "slug" = 'barich-zhuti' AND "fiv" = 'NOT_TESTED' AND "felv" = 'NOT_TESTED';
