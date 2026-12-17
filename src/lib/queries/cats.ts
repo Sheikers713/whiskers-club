@@ -181,3 +181,12 @@ export async function getPublicCat(slug: string) {
 
   return { cat, donations, expenses, activeCampaign };
 }
+
+/** Public cats with a flag (every status group, adopted ones included), catalog order. */
+export async function getFlaggedCats(flagKey: string) {
+  const cats = await db.cat.findMany({
+    where: { ...publicCatWhere, flags: { some: { flag: { key: flagKey } } } },
+    include: cardInclude,
+  });
+  return withCampaigns(sortCats(cats));
+}

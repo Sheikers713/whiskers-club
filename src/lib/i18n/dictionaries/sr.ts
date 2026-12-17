@@ -25,6 +25,8 @@ const sr: Dictionary = {
     fosterDescription: "Postani privremeni dom za mačku u Beogradu: hranu i veterinara plaćamo mi dok mačka čeka porodicu.",
     partnerDescription: "Partnerstvo sa Whiskers Club-om: veterinarske klinike, pet šopovi i firme koje pomažu mačkama Beograda.",
     privacyDescription: "Kako Whiskers Club postupa sa ličnim podacima donatora, udomitelja i volontera.",
+    barichTitle: "Mačke iz Barića: spasavanje mačaka posle eksplozija u Bariču",
+    barichDescription: "Whiskers Club spasava mačke iz Barića posle eksplozija u fabrici „Prva iskra“ 12. decembra 2026: hrana za dvorišta, lečenje i novi dom.",
     orgDescription: "Volontersko spasavanje mačaka u Beogradu, Srbija.",
   },
   nav: {
@@ -37,6 +39,7 @@ const sr: Dictionary = {
     donate: "Pomozi Whiskers Club",
     language: "Jezik",
     menu: "Meni",
+    barich: "Mačke iz Barića",
   },
   home: {
     heroTitle: "Spasavamo ne na jedan dan, već do doma.",
@@ -62,6 +65,9 @@ const sr: Dictionary = {
     transparencyLink: "Otvori izveštaj",
     instagramTitle: "Pratite nas na društvenim mrežama",
     partnersTitle: "Partneri",
+    barichTitle: "Mačke iz Barića",
+    barichText: "Od eksplozija u fabrici „Prva iskra“ odlazimo u Barič: hranimo mačke koje su ostale u dvorištima i izvodimo one kojima je potrebna pomoć.",
+    barichLink: "Više",
   },
   ips: {
     title: "Uplata iz srpske banke preko QR koda",
@@ -279,6 +285,25 @@ const sr: Dictionary = {
     ],
     photoBefore: "Mala prvih dana kod nas",
     photoAfter: "Mala posle tri meseca",
+  },
+  barich: {
+    eyebrow: "Barič, Srbija · decembar 2026",
+    title: "Mačke iz Barića",
+    lead: "12. decembra 2026. godine u fabrici namenske industrije „Prva iskra“ u Bariču, kod Obrenovca, odjeknula je serija eksplozija. Ima poginulih, a više od 1.700 ljudi je povređeno. Barič je evakuisan, skoro sve kuće u naselju su oštećene, a mačke su ostale same u praznim dvorištima.",
+    helpTitle: "Šta radimo",
+    helpText: "Odlazimo u Barič, ostavljamo hranu po dvorištima i izvodimo mačke kojima je potrebna pomoć: bolesne, povređene i uplašene. Svaku spasenu mačku pregleda veterinar, a onda joj tražimo dom.",
+    thanksTitle: "Hvala svima koji su pomogli",
+    thanksText: "Zahvaljujući vama skupili smo više od {kg} kg hrane i rasporedili je po dvorištima Barića. I to je tek početak: nastavljamo da idemo tamo dok god ima mačaka kojima je potrebna pomoć.",
+    statFood: "kg hrane po dvorištima",
+    statRescued: "spasenih mačaka",
+    catsTitle: "Spasene mačke",
+    catsEmpty: "Kartice mačaka uskoro.",
+    ctaTitle: "Mačkama iz Barića je potrebna pomoć",
+    ctaText: "Hrana, lečenje i privremeni domovi. Ako želite da pomognete određenoj mački, napišite njeno ime u komentaru uplate.",
+    ctaDonate: "Pomozi",
+    ctaFoster: "Postani privremeni dom",
+    sources: "O tragediji:",
+    videoTitle: "Video iz Barića",
   },
   footer: {
     disclaimer:

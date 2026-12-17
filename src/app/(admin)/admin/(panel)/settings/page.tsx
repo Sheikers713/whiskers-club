@@ -2,6 +2,7 @@ import { requireUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { t } from "@/lib/i18n/localized";
+import { youtubeId } from "@/lib/youtube";
 import { savePartner, saveSettings } from "@/lib/actions/admin";
 import { Card, Field, Flash, LocalizedField, PageTitle, btnCls, btnSecondaryCls, inputCls } from "@/components/admin/ui";
 
@@ -51,6 +52,14 @@ export default async function Settings({ searchParams }: PageProps<"/admin/setti
           <LocalizedField name="heroText" label="Текст под заголовком (пусто = стандартный)" value={s.heroText} multiline rows={2} />
           <LocalizedField name="aboutText" label="Кто мы и как работаем (главная и страница «О нас»)" value={s.aboutText} multiline rows={6} />
           <LocalizedField name="malaStory" label="История Малы" value={s.malaStory} multiline rows={6} />
+        </Card>
+        <Card title="Коты Барича">
+          <Field label="YouTube-видео в шапке раздела" hint="Ссылка на видео (youtube.com/watch?v=…, youtu.be/…, shorts). Пусто = раздел без видео">
+            <input name="barichVideoUrl" type="url" defaultValue={s.barichVideoUrl} placeholder="https://youtu.be/…" className={inputCls} />
+          </Field>
+          {s.barichVideoUrl && !youtubeId(s.barichVideoUrl) && (
+            <p className="text-sm font-semibold text-brick">Не похоже на ссылку на видео YouTube, на сайте его не будет.</p>
+          )}
         </Card>
         <Card title="QR-код для перевода из сербского банка (IPS)">
           <p className="mb-3 text-sm text-ink-soft">

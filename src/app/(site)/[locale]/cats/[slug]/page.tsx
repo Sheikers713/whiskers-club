@@ -16,6 +16,8 @@ import { Progress } from "@/components/site/Progress";
 import { SexIcon } from "@/components/site/SexIcon";
 import { ShareButton } from "@/components/site/ShareButton";
 import { StatusBadge } from "@/components/site/StatusBadge";
+import { BarichBadge } from "@/components/site/CatCard";
+import { BARICH_FLAG } from "@/lib/barich";
 import { CuratorCard } from "@/components/site/CuratorCard";
 import { IpsQrPicker } from "@/components/site/IpsQrPicker";
 import { IPS_AMOUNTS } from "@/lib/ips";
@@ -61,6 +63,7 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
   const { cat, donations, expenses, activeCampaign } = data;
   const L = (v: unknown) => t(v, locale, cat.originalLocale);
   const name = L(cat.name);
+  const barich = cat.flags.find((f) => f.flag.key === BARICH_FLAG && f.flag.isPublic);
 
   const photos = [...cat.media]
     .filter((m) => m.kind === "PHOTO" && m.storageKey)
@@ -165,7 +168,14 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
           <div>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <StatusBadge status={cat.status} sex={cat.sex} locale={locale} />
+                <div className="flex flex-wrap gap-2">
+                  <StatusBadge status={cat.status} sex={cat.sex} locale={locale} />
+                  {barich && (
+                    <Link href={`/${locale}/barich`} className="hover:opacity-80">
+                      <BarichBadge label={t(barich.flag.label, locale)} />
+                    </Link>
+                  )}
+                </div>
                 <h1 className="mt-3 font-display text-5xl uppercase md:text-7xl">{name}</h1>
               </div>
               <ShareButton title={name} label={dict.cat.share} copiedLabel={dict.cat.linkCopied} />
@@ -178,7 +188,7 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
                   dict.cats.sexUnknown
                 )}
               </li>
-              {[formatAge(cat.birthDate, dict), cat.color, ...cat.flags.filter((f) => f.flag.isPublic).map((f) => t(f.flag.label, locale))]
+              {[formatAge(cat.birthDate, dict), cat.color, ...cat.flags.filter((f) => f.flag.isPublic && f.flag.key !== BARICH_FLAG).map((f) => t(f.flag.label, locale))]
                 .filter(Boolean)
                 .map((tag) => (
                   <li key={tag} className="rounded-md bg-paper px-3 py-1.5 ring-1 ring-line">

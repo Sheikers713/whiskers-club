@@ -65,6 +65,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pt-8">
+        <Link
+          href={`/${locale}/barich`}
+          className="group flex flex-col gap-4 rounded-[var(--radius-card)] bg-ink p-6 text-milk sm:flex-row sm:items-center sm:justify-between md:p-8"
+        >
+          <div>
+            <h2 className="font-display text-3xl md:text-4xl">{dict.home.barichTitle}</h2>
+            <p className="mt-2 max-w-2xl opacity-90">{dict.home.barichText}</p>
+          </div>
+          <span className="shrink-0 font-bold uppercase text-milk group-hover:underline">{dict.home.barichLink} →</span>
+        </Link>
+      </section>
+
       {looking.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-8">
           <div className="flex items-end justify-between gap-4">
