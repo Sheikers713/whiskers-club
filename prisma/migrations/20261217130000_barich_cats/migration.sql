@@ -4,7 +4,7 @@
 -- 1. A public flag `barich`: the "Barič cats" badge on cards and the list on
 --    the /barich page.
 -- 2. A catalog filter for it on /cats.
--- 3. The first five cats, published, without photos yet
+-- 3. The first six cats, published, without photos yet
 --    (photos are uploaded in the admin or through the bot).
 --
 -- Safe on any database: rows that already exist are left alone, and cats are
@@ -27,9 +27,9 @@ CREATE TEMP TABLE barich_cats (slug text, ord int, name jsonb, summary jsonb, st
 INSERT INTO barich_cats VALUES
 ('barich-tigr', 1,
  '{"ru":"Барич Тигр","en":"Barič Tiger","sr":"Barič Tigar"}',
- '{"ru":"Один из первых котов, которых мы забрали из Барича после взрывов на заводе.","en":"One of the first cats we took out of Barič after the explosions at the factory.","sr":"Jedan od prvih mačaka koje smo izveli iz Barića posle eksplozija u fabrici."}',
- '{"ru":"12 декабря 2026 года на заводе «Прва искра» в Бариче прогремели взрывы. Жителей эвакуировали, а многие кошки остались одни во дворах повреждённых домов.\n\nТигра мы забрали оттуда одним из первых. Сейчас его осматривает ветеринар, а мы готовим его к поиску дома.","en":"On 12 December 2026 explosions tore through the Prva iskra factory in Barič. Residents were evacuated, and many cats were left alone in the yards of damaged homes.\n\nTiger was one of the first cats we took out. He is now being checked by a vet, and we are getting him ready to look for a home.","sr":"12. decembra 2026. godine u fabrici „Prva iskra“ u Bariču odjeknule su eksplozije. Meštani su evakuisani, a mnoge mačke su ostale same u dvorištima oštećenih kuća.\n\nTigra smo izveli među prvima. Sada ga pregleda veterinar, a mi ga pripremamo za traženje doma."}',
- '{}', false, '{}', 'UNKNOWN', 'treatment'),
+ '{"ru": "Первый кот, которого мы спасли в Бариче. Очаровательный, с испуганными глазами и чёрной подводкой, как у дамы из 20-х.", "en": "The first cat we rescued in Barič. Charming, with frightened eyes and black eyeliner like a lady from the 1920s.", "sr": "Prvi mačak koga smo spasli u Bariču. Šarmantan, uplašenih očiju i sa crnim ajlajnerom kao dama iz dvadesetih."}',
+ '{"ru": "12 декабря 2026 года на заводе «Прва искра» в Бариче прогремели взрывы. Жителей эвакуировали, а многие кошки остались одни во дворах повреждённых домов.\n\nТигр — первый кот, которого мы спасли в Бариче. Мы пытались поймать в ловушку другого кота и вдруг услышали мяуканье. Сейчас его осматривает ветеринар, а мы готовим его к поиску дома.", "en": "On 12 December 2026 explosions tore through the Prva iskra factory in Barič. Residents were evacuated, and many cats were left alone in the yards of damaged homes.\n\nTiger is the first cat we rescued in Barič. We were trying to catch another cat with a trap when we suddenly heard meowing. He is now being checked by a vet, and we are getting him ready to look for a home.", "sr": "12. decembra 2026. godine u fabrici „Prva iskra“ u Bariču odjeknule su eksplozije. Meštani su evakuisani, a mnoge mačke su ostale same u dvorištima oštećenih kuća.\n\nTigar je prvi mačak koga smo spasli u Bariču. Pokušavali smo da uhvatimo drugog mačka u klopku kada smo odjednom čuli mjaukanje. Sada ga pregleda veterinar, a mi ga pripremamo za traženje doma."}',
+ '{}', false, '{"ru": "Очаровательный кот с испуганными глазами и чёрной подводкой, как у дамы из 20-х годов.", "en": "A charming cat with frightened eyes and black eyeliner, like a lady from the 1920s.", "sr": "Šarmantan mačak uplašenih očiju, sa crnim ajlajnerom kao dama iz dvadesetih godina."}', 'MALE', 'treatment'),
 ('barich-persik', 2,
  '{"ru":"Барич Персик","en":"Barič Peach","sr":"Barič Persik"}',
  '{"ru":"Спасён из Барича после взрывов на заводе. Сейчас в безопасности.","en":"Rescued from Barič after the factory explosions. Safe now.","sr":"Spasen iz Barića posle eksplozija u fabrici. Sada je na sigurnom."}',
@@ -49,7 +49,12 @@ INSERT INTO barich_cats VALUES
  '{"ru": "Барич Капучино", "en": "Barič Cappuccino", "sr": "Barič Kapućino"}',
  '{"ru": "Очень ласковый, почти домашний кот из Барича. Сам залез в переноску. Сейчас на передержке.", "en": "A very affectionate, almost house-trained cat from Barič. Climbed into the carrier by himself. Now in foster care.", "sr": "Veoma mazan, skoro kućni mačak iz Barića. Sam je ušao u transporter. Sada je u privremenom domu."}',
  '{"ru": "12 декабря 2026 года на заводе «Прва искра» в Бариче прогремели взрывы. Жителей эвакуировали, а многие кошки остались одни во дворах повреждённых домов.\n\nКапучино даже не пришлось ловить: он, считай, сам залез в переноску. Анализы крови у него почти идеальные. Сейчас он живёт на передержке и ждёт свою семью.", "en": "On 12 December 2026 explosions tore through the Prva iskra factory in Barič. Residents were evacuated, and many cats were left alone in the yards of damaged homes.\n\nWe did not even have to catch Cappuccino: he practically climbed into the carrier himself. His blood tests are almost perfect. He now lives in a foster home and is waiting for his family.", "sr": "12. decembra 2026. godine u fabrici „Prva iskra“ u Bariču odjeknule su eksplozije. Meštani su evakuisani, a mnoge mačke su ostale same u dvorištima oštećenih kuća.\n\nKapućina nismo ni morali da hvatamo: praktično je sam ušao u transporter. Analize krvi su mu skoro savršene. Sada živi u privremenom domu i čeka svoju porodicu."}',
- '{"ru": "Анализы крови в норме. Были блохи, обрабатываем.", "en": "Blood tests are normal. He had fleas, which we are treating.", "sr": "Analize krvi su u redu. Imao je buve, tretiramo ih."}', false, '{"ru": "Очень ласковый, практически домашний кот.", "en": "Very affectionate, practically a house cat.", "sr": "Veoma mazan, praktično kućni mačak."}', 'MALE', 'ready');
+ '{"ru": "Анализы крови в норме. Были блохи, обрабатываем.", "en": "Blood tests are normal. He had fleas, which we are treating.", "sr": "Analize krvi su u redu. Imao je buve, tretiramo ih."}', false, '{"ru": "Очень ласковый, практически домашний кот.", "en": "Very affectionate, practically a house cat.", "sr": "Veoma mazan, praktično kućni mačak."}', 'MALE', 'ready'),
+('barich-zhuti', 6,
+ '{"ru": "Барич Жути", "en": "Barič Žuti", "sr": "Barič Žuti"}',
+ '{"ru": "Рыжий кот с классным полосатым хвостом, 4,3 кг. Похож на домашнего. Ждём результатов анализов.", "en": "A ginger cat with a great striped tail, 4.3 kg. Looks like a house cat. Waiting for test results.", "sr": "Riđi mačak sa sjajnim prugastim repom, 4,3 kg. Liči na kućnog mačka. Čekamo rezultate analiza."}',
+ '{"ru": "12 декабря 2026 года на заводе «Прва искра» в Бариче прогремели взрывы. Жителей эвакуировали, а многие кошки остались одни во дворах повреждённых домов.\n\nЖути — рыжий кот весом 4,3 килограмма с классным полосатым хвостом. Судя по всему, он кастрирован и похож на домашнего. Сейчас он у нас, и мы ждём результатов анализов.", "en": "On 12 December 2026 explosions tore through the Prva iskra factory in Barič. Residents were evacuated, and many cats were left alone in the yards of damaged homes.\n\nŽuti is a ginger cat weighing 4.3 kg with a great striped tail. He seems to be neutered and looks like a house cat. He is with us now, and we are waiting for his test results.", "sr": "12. decembra 2026. godine u fabrici „Prva iskra“ u Bariču odjeknule su eksplozije. Meštani su evakuisani, a mnoge mačke su ostale same u dvorištima oštećenih kuća.\n\nŽuti je riđi mačak težak 4,3 kilograma, sa sjajnim prugastim repom. Izgleda da je kastriran i liči na kućnog mačka. Sada je kod nas i čekamo rezultate analiza."}',
+ '{"ru": "Анализы крови удовлетворительные, лейкоциты понижены. Ждём тестов на FIV и FeLV. Судя по всему, кастрирован.", "en": "Blood tests are satisfactory, with a low white blood cell count. Waiting for FIV and FeLV tests. Seems to be neutered.", "sr": "Analize krvi su zadovoljavajuće, leukociti su sniženi. Čekamo testove na FIV i FeLV. Izgleda da je kastriran."}', false, '{}', 'MALE', 'treatment');
 
 INSERT INTO "Cat" ("id", "slug", "name", "summary", "story", "health", "character", "sex", "originalLocale", "autoTranslated",
                    "statusId", "state", "publishedAt", "intakeDate", "createdAt", "updatedAt")
@@ -59,7 +64,7 @@ SELECT gen_random_uuid(), b.slug, b.name, b.summary, b.story, b.health, b."chara
          || CASE WHEN b.health <> '{}'::jsonb THEN ARRAY['health.en', 'health.sr'] ELSE ARRAY[]::TEXT[] END
          || CASE WHEN b."character" <> '{}'::jsonb THEN ARRAY['character.en', 'character.sr'] ELSE ARRAY[]::TEXT[] END,
        s."id", 'PUBLISHED',
-       -- Tiger first, Cappuccino last among the five in the "newest first" order.
+       -- Tiger first, Žuti last among the six in the "newest first" order.
        now() - (b.ord || ' seconds')::interval, '2026-12-17', now(), now()
 FROM barich_cats b
 JOIN "CatStatus" s ON s."key" = b.status
@@ -72,6 +77,10 @@ FROM "Cat" c
 JOIN barich_cats b ON b.slug = c."slug"
 JOIN "CatFlag" f ON f."key" = 'barich'
 ON CONFLICT DO NOTHING;
+
+-- Žuti waits for his FIV and FeLV results.
+UPDATE "Cat" SET "fiv" = 'PENDING', "felv" = 'PENDING'
+WHERE "slug" = 'barich-zhuti' AND "fiv" = 'NOT_TESTED' AND "felv" = 'NOT_TESTED';
 
 -- Cappuccino already lives in a foster home.
 INSERT INTO "CatFlagOnCat" ("catId", "flagId")
