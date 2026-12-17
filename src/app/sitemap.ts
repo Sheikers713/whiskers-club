@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 const pages: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }[] = [
   { path: "", priority: 1, changeFrequency: "daily" },
   { path: "/cats", priority: 0.9, changeFrequency: "daily" },
+  { path: "/barich", priority: 0.8, changeFrequency: "weekly" },
   { path: "/help", priority: 0.8, changeFrequency: "weekly" },
   { path: "/transparency", priority: 0.6, changeFrequency: "weekly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },

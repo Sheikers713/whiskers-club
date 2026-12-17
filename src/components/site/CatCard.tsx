@@ -7,6 +7,7 @@ import { formatAge, formatRsd } from "@/lib/format";
 import { photoUrl } from "@/lib/media-url";
 import { Progress } from "./Progress";
 import { SexIcon } from "./SexIcon";
+import { BARICH_FLAG } from "@/lib/barich";
 import { StatusBadge } from "./StatusBadge";
 
 export function CatCard({ cat, locale, dict }: { cat: CatCardData; locale: Locale; dict: Dictionary }) {
@@ -14,6 +15,7 @@ export function CatCard({ cat, locale, dict }: { cat: CatCardData; locale: Local
   const summary = t(cat.summary, locale, cat.originalLocale);
   const age = formatAge(cat.birthDate, dict);
   const camp = cat.activeCampaign;
+  const barich = cat.flags.find((f) => f.flag.key === BARICH_FLAG && f.flag.isPublic);
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-paper ring-1 ring-line card-shadow transition hover:-translate-y-0.5 hover:ring-ink">
       {/* The whole card opens the cat; the name stays the link's accessible text. */}
@@ -37,6 +39,7 @@ export function CatCard({ cat, locale, dict }: { cat: CatCardData; locale: Local
         )}
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
           <StatusBadge status={cat.status} sex={cat.sex} locale={locale} />
+          {barich && <BarichBadge label={t(barich.flag.label, locale)} />}
         </div>
         <h3 className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-12 font-display text-3xl text-white">
           {name}
@@ -67,5 +70,15 @@ export function CatCard({ cat, locale, dict }: { cat: CatCardData; locale: Local
         )}
       </div>
     </article>
+  );
+}
+
+/** "Barič cats": the cats rescued after the Prva iskra explosions. */
+export function BarichBadge({ label, className = "" }: { label: string; className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-md bg-ink px-3 py-1 text-xs font-semibold text-milk shadow-sm ${className}`}>
+      <span aria-hidden>✦</span>
+      {label}
+    </span>
   );
 }

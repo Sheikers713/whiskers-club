@@ -22,6 +22,8 @@ const en = {
     fosterDescription: "Become a foster home for a cat in Belgrade: we cover food and vet costs while the cat waits for a family.",
     partnerDescription: "Partner with Whiskers Club: vet clinics, pet shops and businesses helping cats in Belgrade.",
     privacyDescription: "How Whiskers Club handles personal data of donors, adopters and volunteers.",
+    barichTitle: "Barič cats: rescuing cats after the Barič explosions",
+    barichDescription: "Whiskers Club rescues cats from Barič after the explosions at the Prva iskra factory on 12 December 2026: food, vet care and new homes.",
     orgDescription: "Volunteer cat rescue in Belgrade, Serbia.",
   },
   nav: {
@@ -34,6 +36,7 @@ const en = {
     donate: "Help Whiskers Club",
     language: "Language",
     menu: "Menu",
+    barich: "Barič cats",
   },
   home: {
     heroTitle: "Not just for a day, all the way home.",
@@ -59,6 +62,9 @@ const en = {
     transparencyLink: "Open the report",
     instagramTitle: "Find us on social media",
     partnersTitle: "Partners",
+    barichTitle: "Barič cats",
+    barichText: "Since the explosions at the Prva iskra factory we have been driving to Barič: feeding the cats left in the yards and taking out those who need help.",
+    barichLink: "Read more",
   },
   ips: {
     title: "Transfer from a Serbian bank by QR code",
@@ -276,6 +282,25 @@ const en = {
     ],
     photoBefore: "Mala in her first days with us",
     photoAfter: "Mala three months later",
+  },
+  barich: {
+    eyebrow: "Barič, Serbia · December 2026",
+    title: "Barič cats",
+    lead: "On 12 December 2026 a series of explosions tore through the Prva iskra defence plant in Barič, near Obrenovac outside Belgrade. People were killed and more than 1,700 were injured. Barič was evacuated, almost every house in the village was damaged, and the cats were left alone in the empty yards.",
+    helpTitle: "What we do",
+    helpText: "We drive to Barič, feed the cats and take out those who need help: sick, injured or frightened. A vet checks every cat we rescue, and then we look for a home for it.",
+    thanksTitle: "Thank you to everyone who helped",
+    thanksText: "Thanks to you we collected more than {kg} kg of food for the cats of Barič. And this is only the start: we keep going back as long as there are cats there who need help.",
+    statFood: "kg of food collected for the cats of Barič",
+    statRescued: "cats rescued",
+    catsTitle: "Rescued cats",
+    catsEmpty: "The cats' cards are coming soon.",
+    ctaTitle: "The cats of Barič need help",
+    ctaText: "Food, vet care and foster homes. To help a particular cat, write its name in the payment comment.",
+    ctaDonate: "Help",
+    ctaFoster: "Become a foster",
+    sources: "About the disaster:",
+    videoTitle: "Video from Barič",
   },
   footer: {
     disclaimer:

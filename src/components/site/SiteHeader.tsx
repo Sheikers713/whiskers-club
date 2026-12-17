@@ -6,6 +6,7 @@ import { LangLinks } from "./LangLinks";
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const nav = [
     { href: `/${locale}/cats`, label: dict.nav.cats },
+    { href: `/${locale}/barich`, label: dict.nav.barich },
     { href: `/${locale}/help`, label: dict.nav.help },
     { href: `/${locale}/transparency`, label: dict.nav.transparency },
     { href: `/${locale}/about`, label: dict.nav.about },

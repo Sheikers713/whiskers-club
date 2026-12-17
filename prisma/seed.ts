@@ -29,6 +29,8 @@ const flags: Array<{ key: string; label: L }> = [
   { key: "looking_for_home", label: { en: "Looking for a home", ru: "Ищет дом", sr: "Traži dom" } },
   { key: "foster", label: { en: "In foster care", ru: "На передержке", sr: "U privremenom domu" } },
   { key: "urgent", label: { en: "Urgent", ru: "Срочно", sr: "Hitno" } },
+  // Cats rescued from Barič after the Prva iskra explosions: badge + /barich page.
+  { key: "barich", label: { en: "Barič cats", ru: "Коты Барича", sr: "Mačke iz Barića" } },
 ];
 
 const filters: Array<{
@@ -46,6 +48,7 @@ const filters: Array<{
   { key: "treatment", label: { en: "In treatment", ru: "На лечении", sr: "Na lečenju" }, statusKeys: ["treatment"] },
   { key: "foster", label: { en: "Foster care", ru: "Передержка", sr: "Privremeni dom" }, flagKeys: ["foster"] },
   { key: "happy", label: { en: "Happy endings", ru: "Нашли дом", sr: "Srećni krajevi" }, statusGroups: ["ADOPTED"] },
+  { key: "barich", label: { en: "Barič cats", ru: "Коты Барича", sr: "Mačke iz Barića" }, statusGroups: ["ACTIVE", "ADOPTED"], flagKeys: ["barich"] },
 ];
 
 const categories: Array<{ key: string; label: L }> = [
