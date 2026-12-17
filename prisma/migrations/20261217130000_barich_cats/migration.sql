@@ -32,9 +32,9 @@ INSERT INTO barich_cats VALUES
  '{}', false, '{"ru": "Очаровательный кот с испуганными глазами и чёрной подводкой, как у дамы из 20-х годов.", "en": "A charming cat with frightened eyes and black eyeliner, like a lady from the 1920s.", "sr": "Šarmantan mačak uplašenih očiju, sa crnim ajlajnerom kao dama iz dvadesetih godina."}', 'MALE', 'treatment'),
 ('barich-persik', 2,
  '{"ru":"Барич Персик","en":"Barič Peach","sr":"Barič Persik"}',
- '{"ru":"Спасён из Барича после взрывов на заводе. Сейчас в безопасности.","en":"Rescued from Barič after the factory explosions. Safe now.","sr":"Spasen iz Barića posle eksplozija u fabrici. Sada je na sigurnom."}',
- '{"ru":"12 декабря 2026 года на заводе «Прва искра» в Бариче прогремели взрывы. Жителей эвакуировали, а многие кошки остались одни во дворах повреждённых домов.\n\nПерсика мы забрали из Барича вместе с Тигром. Сейчас его осматривает ветеринар, а мы готовим его к поиску дома.","en":"On 12 December 2026 explosions tore through the Prva iskra factory in Barič. Residents were evacuated, and many cats were left alone in the yards of damaged homes.\n\nWe took Peach out of Barič together with Tiger. He is now being checked by a vet, and we are getting him ready to look for a home.","sr":"12. decembra 2026. godine u fabrici „Prva iskra“ u Bariču odjeknule su eksplozije. Meštani su evakuisani, a mnoge mačke su ostale same u dvorištima oštećenih kuća.\n\nPersika smo izveli iz Barića zajedno sa Tigrom. Sada ga pregleda veterinar, a mi ga pripremamo za traženje doma."}',
- '{}', false, '{}', 'UNKNOWN', 'treatment'),
+ '{"ru": "Нежный и очень красивый кот из Барича. Здоров, сейчас на передержке.", "en": "A gentle and very handsome cat from Barič. Healthy, now in foster care.", "sr": "Nežan i veoma lep mačak iz Barića. Zdrav je, sada je u privremenom domu."}',
+ '{"ru": "12 декабря 2026 года на заводе «Прва искра» в Бариче прогремели взрывы. Жителей эвакуировали, а многие кошки остались одни во дворах повреждённых домов.\n\nПерсик теперь в безопасности: он здоров, нежен и очень красив. Сейчас он живёт на передержке и ждёт свою семью.", "en": "On 12 December 2026 explosions tore through the Prva iskra factory in Barič. Residents were evacuated, and many cats were left alone in the yards of damaged homes.\n\nPeach is safe now: he is healthy, gentle and very handsome. He lives in a foster home and is waiting for his family.", "sr": "12. decembra 2026. godine u fabrici „Prva iskra“ u Bariču odjeknule su eksplozije. Meštani su evakuisani, a mnoge mačke su ostale same u dvorištima oštećenih kuća.\n\nPersik je sada na sigurnom: zdrav je, nežan i veoma lep. Živi u privremenom domu i čeka svoju porodicu."}',
+ '{"ru": "Здоров. Не кастрирован, не чипирован.", "en": "Healthy. Not neutered, not microchipped.", "sr": "Zdrav. Nije kastriran, nema čip."}', false, '{"ru": "Нежный, ласковый кот.", "en": "A gentle, affectionate cat.", "sr": "Nežan, mazan mačak."}', 'MALE', 'ready'),
 ('barich-garfild', 3,
  '{"ru":"Барич Гарфилд","en":"Barič Garfield","sr":"Barič Garfild"}',
  '{"ru": "Огромный рыжий кот, чуть больше 6 кг. Ласковый, но уличный. Лечится от гнойной инфекции глаз.", "en": "A huge ginger cat, just over 6 kg. Affectionate, but a street cat. Being treated for a purulent eye infection.", "sr": "Ogroman riđi mačak, nešto više od 6 kg. Mazan, ali ulični. Leči se od gnojne infekcije očiju."}',
@@ -83,10 +83,14 @@ WHERE "slug" IN ('barich-tigr', 'barich-persik', 'barich-garfild', 'barich-kapuc
 UPDATE "Cat" SET "fiv" = 'PENDING', "felv" = 'PENDING'
 WHERE "slug" = 'barich-zhuti' AND "fiv" = 'NOT_TESTED' AND "felv" = 'NOT_TESTED';
 
--- Cappuccino already lives in a foster home.
+-- Peach: healthy, not neutered, no microchip.
+UPDATE "Cat" SET "sterilized" = 'NO', "chipped" = 'NO'
+WHERE "slug" = 'barich-persik' AND "sterilized" = 'UNKNOWN' AND "chipped" = 'UNKNOWN';
+
+-- Peach and Cappuccino already live in foster homes.
 INSERT INTO "CatFlagOnCat" ("catId", "flagId")
 SELECT c."id", f."id" FROM "Cat" c JOIN "CatFlag" f ON f."key" = 'foster'
-WHERE c."slug" = 'barich-kapuchino'
+WHERE c."slug" IN ('barich-persik', 'barich-kapuchino')
 ON CONFLICT DO NOTHING;
 
 DROP TABLE barich_cats;
