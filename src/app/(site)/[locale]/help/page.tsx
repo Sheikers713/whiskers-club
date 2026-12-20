@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/help">):
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return pageMeta(locale, "/help", { title: dict.help.title, description: dict.seo.helpDescription });
+  return pageMeta(locale, "/help", { title: dict.seo.helpTitle, description: dict.seo.helpDescription });
 }
 
 export default async function HelpPage({ params, searchParams }: PageProps<"/[locale]/help">) {

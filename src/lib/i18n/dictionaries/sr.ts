@@ -28,6 +28,13 @@ const sr: Dictionary = {
     barichTitle: "Mačke iz Barića: spasavanje mačaka posle eksplozija u Bariču",
     barichDescription: "Whiskers Club spasava mačke iz Barića posle eksplozija u fabrici „Prva iskra“ 12. decembra 2026: hrana, lečenje i novi dom.",
     orgDescription: "Volontersko spasavanje mačaka u Beogradu, Srbija.",
+    helpTitle: "Kako pomoći mačkama u Beogradu",
+    transparencyTitle: "Izveštaj: donacije i troškovi sa računima",
+    aboutTitle: "O nama: volontersko spasavanje mačaka u Beogradu",
+    volunteerTitle: "Volontiraj sa mačkama u Beogradu",
+    fosterTitle: "Postani privremeni dom za mačku u Beogradu",
+    partnerTitle: "Partnerstvo: pomozite mačkama Beograda",
+    ogImageAlt: "Whiskers Club: spasavanje i udomljavanje mačaka u Beogradu",
   },
   nav: {
     home: "Početna",

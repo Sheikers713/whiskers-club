@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/transpar
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return pageMeta(locale, "/transparency", { title: dict.report.title, description: dict.seo.transparencyDescription });
+  return pageMeta(locale, "/transparency", { title: dict.seo.transparencyTitle, description: dict.seo.transparencyDescription });
 }
 
 function parseDate(v: unknown): Date | undefined {

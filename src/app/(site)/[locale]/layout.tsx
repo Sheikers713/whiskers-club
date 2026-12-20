@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
   const description = dict.seo.homeDescription;
-  const images = ["/opengraph-image.jpg"];
+  const images = [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: dict.seo.ogImageAlt }];
   // Shared defaults; each page sets its own canonical URL and hreflang links (pageMeta).
   return {
     metadataBase: new URL(siteUrl()),

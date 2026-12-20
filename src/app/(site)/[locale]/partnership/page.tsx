@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/partners
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return pageMeta(locale, "/partnership", { title: dict.help.partnerTitle, description: dict.seo.partnerDescription });
+  return pageMeta(locale, "/partnership", { title: dict.seo.partnerTitle, description: dict.seo.partnerDescription });
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/partnership">) {

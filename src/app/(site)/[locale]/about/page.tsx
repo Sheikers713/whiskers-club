@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return pageMeta(locale, "/about", { title: dict.about.title, description: dict.seo.aboutDescription });
+  return pageMeta(locale, "/about", { title: dict.seo.aboutTitle, description: dict.seo.aboutDescription });
 }
 
 type Founder = Dictionary["about"]["founders"][number];

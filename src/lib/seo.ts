@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { locales, type Locale } from "./i18n/config";
+import { getDictionary } from "./i18n/dictionary";
 
 /**
  * Search engines may index the site unless ALLOW_INDEXING=false (use that on a
@@ -29,8 +30,12 @@ type PageSeo = {
   description: string;
   /** Use the title as is, without the « · Whiskers Club» suffix. */
   absoluteTitle?: boolean;
-  images?: string[];
+  /** A page-specific share picture (JPEG, 1200×630); the site's default picture otherwise. */
+  image?: { url: string; alt: string };
 };
+
+/** The default share picture (src/app/opengraph-image.jpg). */
+const defaultImage = { url: "/opengraph-image.jpg", width: 1200, height: 630 };
 
 /**
  * Title, description, canonical URL, hreflang alternates and Open Graph for a
@@ -40,7 +45,12 @@ type PageSeo = {
 export function pageMeta(locale: Locale, path: string, seo: PageSeo): Metadata {
   const url = `/${locale}${path}`;
   const ogTitle = seo.absoluteTitle ? seo.title : `${seo.title} · Whiskers Club`;
-  const images = seo.images ?? ["/opengraph-image.jpg"];
+  // A JPEG at 1200×630: WebP previews are dropped by some messengers and social networks.
+  const images = [
+    seo.image
+      ? { url: seo.image.url, width: 1200, height: 630, alt: seo.image.alt }
+      : { ...defaultImage, alt: getDictionary(locale).seo.ogImageAlt },
+  ];
   return {
     title: seo.absoluteTitle ? { absolute: seo.title } : seo.title,
     description: seo.description,
