@@ -25,6 +25,13 @@ const en = {
     barichTitle: "Barič cats: rescuing cats after the Barič explosions",
     barichDescription: "Whiskers Club rescues cats from Barič after the explosions at the Prva iskra factory on 12 December 2026: food, vet care and new homes.",
     orgDescription: "Volunteer cat rescue in Belgrade, Serbia.",
+    helpTitle: "How to help cats in Belgrade",
+    transparencyTitle: "Donations and expenses with receipts",
+    aboutTitle: "About us: volunteer cat rescue in Belgrade",
+    volunteerTitle: "Volunteer with cats in Belgrade",
+    fosterTitle: "Foster a cat in Belgrade",
+    partnerTitle: "Business partnership: help cats in Belgrade",
+    ogImageAlt: "Whiskers Club: cat rescue and adoption in Belgrade",
   },
   nav: {
     home: "Home",

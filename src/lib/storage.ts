@@ -48,7 +48,7 @@ export async function fileExists(key: string): Promise<boolean> {
 
 /** Removes a gallery photo's original and its resized variants. */
 export async function deletePhoto(storageKey: string) {
-  for (const key of [storageKey, ...PHOTO_WIDTHS.map((w) => `${storageKey}.w${w}.webp`)]) {
+  for (const key of [storageKey, ...PHOTO_WIDTHS.map((w) => `${storageKey}.w${w}.webp`), `${storageKey}.og.jpg`]) {
     await rm(resolveKey(key), { force: true });
   }
 }
@@ -117,6 +117,27 @@ export async function storePhoto(data: Buffer): Promise<StoredPhoto> {
     sizeBytes: data.length,
     mime,
   };
+}
+
+/**
+ * The share picture for link previews: the photo cropped to 1200×630 around
+ * its most interesting part, as JPEG (some apps drop WebP previews). Made from
+ * the stored 1200px variant on first use and kept next to it.
+ */
+export async function sharePhoto(storageKey: string): Promise<Buffer | null> {
+  const key = `${storageKey}.og.jpg`;
+  const cached = await getFile(key);
+  if (cached) return cached;
+  const source = (await getFile(`${storageKey}.w1200.webp`)) ?? (await getFile(storageKey));
+  if (!source) return null;
+  const jpeg = await sharp(source)
+    .rotate()
+    .resize({ width: 1200, height: 630, fit: "cover", position: sharp.strategy.attention })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+  // Two first requests at once: the second write fails harmlessly ("wx").
+  await putFile(key, jpeg).catch(() => {});
+  return jpeg;
 }
 
 /** Stores a private file (receipt, document) and returns its metadata. */

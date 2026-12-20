@@ -9,7 +9,7 @@ import { getPublicCat } from "@/lib/queries/cats";
 import { expenseShare } from "@/lib/queries/finance";
 import { getSettings } from "@/lib/settings";
 import { formatAge, formatDate, formatRsd } from "@/lib/format";
-import { photoUrl } from "@/lib/media-url";
+import { photoUrl, sharePhotoUrl } from "@/lib/media-url";
 import { Gallery } from "@/components/site/Gallery";
 import { Money } from "@/components/site/Money";
 import { Progress } from "@/components/site/Progress";
@@ -42,7 +42,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cats/[sl
   return pageMeta(locale, `/cats/${slug}`, {
     title: fmt(dict.seo.catTitle, { name }),
     description,
-    images: cat.cover?.storageKey ? [photoUrl(cat.cover.storageKey, 1200)] : undefined,
+    image: cat.cover?.storageKey && !cat.cover.isHidden
+      ? { url: sharePhotoUrl(cat.cover.storageKey), alt: t(cat.cover.alt, locale) || name }
+      : undefined,
   });
 }
 
