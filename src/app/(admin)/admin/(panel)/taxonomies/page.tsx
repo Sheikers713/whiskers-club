@@ -74,7 +74,7 @@ export default async function Taxonomies({ searchParams }: PageProps<"/admin/tax
         <Field label="Ключ (латиницей, попадает в адрес)"><input name="key" required pattern="[a-z0-9_]+" className={inputCls} /></Field>
       )}
       <LocalizedField name="label" label="Название" value={f?.label} required />
-      <p className="text-sm text-ink-soft">Кот попадает в фильтр, если подходят все заданные условия. Пустое условие не ограничивает.</p>
+      <p className="text-sm text-ink-soft">Кот попадает в фильтр, если подходят все заданные условия. Пустое условие не ограничивает. Если выбраны и статусы, и признаки, достаточно подойти под любой из них.</p>
       <fieldset className="flex flex-wrap gap-3">
         <legend className="text-sm font-medium">Группы статусов</legend>
         {Object.entries(groupLabels).map(([k, l]) => (
