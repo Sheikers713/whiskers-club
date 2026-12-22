@@ -37,8 +37,14 @@ export function filterWhere(filter: FilterDef | null): Prisma.CatWhereInput {
     publicCatWhere,
     { status: { group: { in: filter.statusGroups } } },
   ];
-  if (filter.statusKeys.length) and.push({ status: { key: { in: filter.statusKeys } } });
-  if (filter.flagKeys.length) and.push({ flags: { some: { flag: { key: { in: filter.flagKeys } } } } });
+  // Statuses and flags: a cat matches either list. When only one list is set,
+  // it alone limits the filter (e.g. «Передержка»: the foster status OR the
+  // foster flag).
+  const byStatus: Prisma.CatWhereInput = { status: { key: { in: filter.statusKeys } } };
+  const byFlag: Prisma.CatWhereInput = { flags: { some: { flag: { key: { in: filter.flagKeys } } } } };
+  if (filter.statusKeys.length && filter.flagKeys.length) and.push({ OR: [byStatus, byFlag] });
+  else if (filter.statusKeys.length) and.push(byStatus);
+  else if (filter.flagKeys.length) and.push(byFlag);
   if (filter.requireActiveCampaign)
     and.push({ campaigns: { some: { campaign: { state: "PUBLISHED", status: "ACTIVE" } } } });
   return { AND: and };
