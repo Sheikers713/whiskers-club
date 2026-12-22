@@ -40,7 +40,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cats/[sl
     ? summary.length > 160 ? `${summary.slice(0, 157).replace(/\s+\S*$/, "")}…` : summary
     : fmt(dict.seo.catDescription, { name });
   return pageMeta(locale, `/cats/${slug}`, {
-    title: fmt(dict.seo.catTitle, { name }),
+    // "… is looking for a home" would be wrong for a Barič cat the club does not rehome.
+    title: cat.flags.some((f) => f.flag.key === BARICH_FLAG) ? `${name} · ${dict.barich.title}` : fmt(dict.seo.catTitle, { name }),
     description,
     image: cat.cover?.storageKey && !cat.cover.isHidden
       ? { url: sharePhotoUrl(cat.cover.storageKey), alt: t(cat.cover.alt, locale) || name }
@@ -78,9 +79,11 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
       height: m.height,
     }));
   const instagram = cat.media.filter((m) => m.kind === "INSTAGRAM" && m.url);
-  const canApply = cat.status.group === "ACTIVE";
+  // Barič cats are shown for information only: the club does not look after
+  // them or raise money for them, so no adoption, donation or curator blocks.
+  const canApply = !barich && cat.status.group === "ACTIVE";
   // Memorial and adopted cats need no money; a running fundraiser always does.
-  const canHelp = cat.status.group === "ACTIVE" || !!activeCampaign;
+  const canHelp = !barich && (cat.status.group === "ACTIVE" || !!activeCampaign);
   // The help page opens with this cat's bank QR and payment details.
   const helpHref = `/${locale}/help?cat=${encodeURIComponent(cat.slug)}#donate`;
   // Cats still looking for a home get a short QR right here; the rest only link to the help page.
@@ -99,7 +102,7 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
   type Ev = { date: Date; icon: string; text: string };
   const events: Ev[] = [
     ...cat.updates.map((u) => ({ date: u.date, icon: "📝", text: L(u.text) })),
-    ...donations.map((d) => ({
+    ...(barich ? [] : donations).map((d) => ({
       date: d.date,
       icon: "💛",
       text: fmt(dict.cat.eventDonation, {
@@ -216,7 +219,16 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
             )}
           </div>
 
-          {activeCampaign && (
+          {barich && (
+            <p className="rounded-[var(--radius-card)] bg-cream-deep p-5 text-ink-soft">
+              {dict.barich.catNotice}{" "}
+              <Link href={`/${locale}/barich`} className="font-semibold text-ink underline hover:text-brick">
+                {dict.barich.catMore} →
+              </Link>
+            </p>
+          )}
+
+          {canHelp && activeCampaign && (
             <section className="rounded-[var(--radius-card)] bg-brick-soft p-5" aria-labelledby="fundraiser">
               <p id="fundraiser" className="text-sm font-semibold uppercase tracking-wide text-brick">
                 {dict.cat.fundraiser}
@@ -279,7 +291,7 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
             </section>
           )}
 
-          {(canApply || L(cat.adoptionTerms)) && (
+          {!barich && (canApply || L(cat.adoptionTerms)) && (
             <section className="rounded-[var(--radius-card)] bg-sage-soft p-5">
               <h2 className="text-lg font-bold">{dict.cat.adoptionTerms}</h2>
               {canApply && <p className="mt-2 whitespace-pre-line">{dict.cat.adoptionDisclaimer}</p>}
@@ -377,7 +389,7 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
             </section>
           )}
 
-          {cat.curators.length > 0 && (
+          {!barich && cat.curators.length > 0 && (
             <section>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-soft">{dict.cat.curators}</h2>
               <div className="mt-3 space-y-3">

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { fmt, getDictionary } from "@/lib/i18n/dictionary";
@@ -97,18 +96,7 @@ export default async function BarichPage({ params }: PageProps<"/[locale]/barich
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8">
-        <div className="rounded-[var(--radius-card)] bg-ink p-6 text-milk md:p-10">
-          <h2 className="font-display text-3xl md:text-4xl">{d.ctaTitle}</h2>
-          <p className="mt-3 max-w-2xl text-lg opacity-90">{d.ctaText}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/${locale}/help`} className="rounded-[var(--radius-control)] bg-brick px-6 py-3.5 font-bold uppercase text-white hover:bg-brick-dark">
-              {d.ctaDonate}
-            </Link>
-            <Link href={`/${locale}/foster`} className="rounded-[var(--radius-control)] bg-milk px-6 py-3.5 font-bold uppercase text-ink hover:opacity-90">
-              {d.ctaFoster}
-            </Link>
-          </div>
-        </div>
+        <p className="rounded-[var(--radius-card)] bg-cream-deep p-5 text-ink-soft md:p-6">{d.notice}</p>
         <p className="mt-6 text-sm text-ink-soft">
           {d.sources}{" "}
           {sources.map((s, i) => (

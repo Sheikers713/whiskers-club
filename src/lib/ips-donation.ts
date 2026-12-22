@@ -4,6 +4,7 @@ import { db } from "./db";
 import { t } from "./i18n/localized";
 import { GENERAL_PURPOSE, GENERAL_REFERENCE, catPurpose, catReference, ipsPayload, isValidAccount } from "./ips";
 import { publicCatWhere } from "./queries/cats";
+import { notBarichWhere } from "./barich";
 import type { SiteSettings } from "./settings";
 
 /** What the donation box shows and encodes: for one cat, or for the general fund. */
@@ -17,7 +18,8 @@ export function catTarget(cat: { slug: string; name: unknown; originalLocale: st
 /** A public cat's donation target together with its localized name, or null. */
 export async function findCatTarget(slug: string, locale: Locale): Promise<{ target: IpsTarget; name: string } | null> {
   const cat = await db.cat.findFirst({
-    where: { slug, ...publicCatWhere },
+    // No cat-specific QR for the Barič cats: the club does not collect for them.
+    where: { slug, ...publicCatWhere, ...notBarichWhere },
     select: { slug: true, name: true, originalLocale: true, donationCode: true },
   });
   return cat ? { target: catTarget(cat), name: t(cat.name, locale, cat.originalLocale) } : null;
@@ -29,7 +31,8 @@ export const generalTarget: IpsTarget = { slug: null, purpose: GENERAL_PURPOSE, 
 export async function findTarget(slug: string | null): Promise<IpsTarget | null> {
   if (!slug) return generalTarget;
   const cat = await db.cat.findFirst({
-    where: { slug, ...publicCatWhere },
+    // No cat-specific QR for the Barič cats: the club does not collect for them.
+    where: { slug, ...publicCatWhere, ...notBarichWhere },
     select: { slug: true, name: true, originalLocale: true, donationCode: true },
   });
   return cat ? catTarget(cat) : null;
