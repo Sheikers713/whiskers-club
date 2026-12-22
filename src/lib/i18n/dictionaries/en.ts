@@ -301,7 +301,6 @@ const en = {
     statFood: "kg of food collected for the cats of Barič",
     statRescued: "cats rescued",
     catsTitle: "Rescued cats",
-    catsEmpty: "The cats' cards are coming soon.",
     notice: "Whiskers Club does not look after the Barič cats, does not raise money for them and does not find foster homes for them. This page simply tells what is happening in Barič and shows the cats that were rescued.",
     catNotice: "This cat is from Barič. Whiskers Club does not look after this cat or raise money for it, so there are no donation or adoption buttons here.",
     catMore: "About the Barič cats",

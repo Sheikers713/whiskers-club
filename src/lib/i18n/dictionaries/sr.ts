@@ -304,7 +304,6 @@ const sr: Dictionary = {
     statFood: "kg hrane skupljeno za mačke iz Barića",
     statRescued: "spasenih mačaka",
     catsTitle: "Spasene mačke",
-    catsEmpty: "Kartice mačaka uskoro.",
     notice: "Whiskers Club ne brine o mačkama iz Barića, ne skuplja novac za njih i ne traži im privremeni dom. Na ovoj stranici samo pričamo šta se dešava u Bariču i pokazujemo mačke koje su spasene.",
     catNotice: "Ovo je mačka iz Barića. Whiskers Club ne brine o njoj i ne skuplja novac za nju, zato ovde nema dugmadi za pomoć i udomljavanje.",
     catMore: "O mačkama iz Barića",
