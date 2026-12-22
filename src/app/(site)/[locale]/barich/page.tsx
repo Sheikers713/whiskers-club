@@ -33,7 +33,8 @@ export default async function BarichPage({ params }: PageProps<"/[locale]/barich
 
   const stats = [
     { value: `${formatNumber(BARICH_FOOD_KG, locale)}+`, label: d.statFood },
-    { value: formatNumber(cats.length, locale), label: d.statRescued },
+    // No public cats (all hidden in the admin): no "0 rescued" and no empty list.
+    ...(cats.length ? [{ value: formatNumber(cats.length, locale), label: d.statRescued }] : []),
   ];
 
   return (
@@ -82,18 +83,16 @@ export default async function BarichPage({ params }: PageProps<"/[locale]/barich
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8">
-        <h2 className="font-display text-3xl md:text-4xl">{d.catsTitle}</h2>
-        {cats.length === 0 ? (
-          <p className="mt-4 text-ink-soft">{d.catsEmpty}</p>
-        ) : (
+      {cats.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 py-8">
+          <h2 className="font-display text-3xl md:text-4xl">{d.catsTitle}</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {cats.map((cat) => (
               <CatCard key={cat.id} cat={cat} locale={locale} dict={dict} />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-4 py-8">
         <p className="rounded-[var(--radius-card)] bg-cream-deep p-5 text-ink-soft md:p-6">{d.notice}</p>
