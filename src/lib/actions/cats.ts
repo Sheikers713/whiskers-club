@@ -9,16 +9,13 @@ import { requireUser } from "../auth/session";
 import { bool, date, ids, int, localized, optStr, str } from "../admin/form";
 import { slugify } from "../slug";
 import { deletePhoto, storePhoto } from "../storage";
-import { translateFromRussian } from "../ai/translate";
-import { planTranslations, type AutoKey } from "../ai/translation-plan";
-import { asLocalized, type LocalizedText } from "../i18n/localized";
+import { translateCatTexts } from "../cat-texts";
+import type { LocalizedText } from "../i18n/localized";
 
 const states: PublicationState[] = ["DRAFT", "PUBLISHED", "HIDDEN", "ARCHIVED"];
 const tri: TriState[] = ["YES", "NO", "UNKNOWN"];
 const tests: TestResult[] = ["NEGATIVE", "POSITIVE", "PENDING", "NOT_TESTED"];
 const sexes: Sex[] = ["FEMALE", "MALE", "UNKNOWN"];
-
-const textFields = ["name", "summary", "story", "character", "health", "specialNeeds", "adoptionTerms"] as const;
 
 function pick<T extends string>(value: string, allowed: T[], fallback: T): T {
   return (allowed as string[]).includes(value) ? (value as T) : fallback;
@@ -63,29 +60,7 @@ export async function saveCat(fd: FormData): Promise<{ error: string } | void> {
   const bondedIds = ids(fd, "bonded").filter((b) => b !== id);
 
   // Admins write in Russian; English and Serbian are machine drafts they can edit later.
-  const plan = planTranslations({
-    submitted: texts,
-    before: before ? Object.fromEntries(textFields.map((f) => [f, asLocalized(before[f])])) : null,
-    beforeAuto: before?.autoTranslated,
-    force: bool(fd, "retranslate"),
-  });
-  const autoTranslated = new Set<string>(plan.keepAuto);
-  let translationNote: string | null = null;
-  if (Object.keys(plan.sources).length) {
-    const result = await translateFromRussian(plan.sources);
-    if (result.ok) {
-      for (const [field, locales] of Object.entries(plan.targets)) {
-        for (const l of locales) {
-          const v = result.values[l][field];
-          if (!v) continue;
-          texts[field] = { ...texts[field], [l]: v };
-          autoTranslated.add(`${field}.${l}` satisfies AutoKey);
-        }
-      }
-    } else {
-      translationNote = `Сохранено без перевода: ${result.reason}. На сайте пока будет русский текст.`;
-    }
-  }
+  const { autoTranslated, note: translationNote } = await translateCatTexts(texts, before, bool(fd, "retranslate"));
 
   const requestedSlug = str(fd, "slug", 60);
   const slug = await uniqueSlug(requestedSlug || texts.name.en || texts.name.ru, id ?? undefined);
@@ -100,7 +75,7 @@ export async function saveCat(fd: FormData): Promise<{ error: string } | void> {
     adoptionTerms: texts.adoptionTerms,
     specialNeeds: texts.specialNeeds,
     originalLocale: "ru",
-    autoTranslated: [...autoTranslated],
+    autoTranslated,
     sex: pick(str(fd, "sex"), sexes, "UNKNOWN"),
     // The form always sends a date; when only the age is known it is today minus that age.
     birthDate: date(fd, "birthDate") ?? before?.birthDate ?? null,
