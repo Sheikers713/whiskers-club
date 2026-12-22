@@ -18,6 +18,7 @@ import { ShareButton } from "@/components/site/ShareButton";
 import { StatusBadge } from "@/components/site/StatusBadge";
 import { BarichBadge } from "@/components/site/CatCard";
 import { BARICH_FLAG } from "@/lib/barich";
+import { AdminCatEdit } from "@/components/site/AdminCatEdit";
 import { CuratorCard } from "@/components/site/CuratorCard";
 import { IpsQrPicker } from "@/components/site/IpsQrPicker";
 import { IPS_AMOUNTS } from "@/lib/ips";
@@ -183,7 +184,10 @@ export default async function CatPage({ params }: PageProps<"/[locale]/cats/[slu
                 </div>
                 <h1 className="mt-3 font-display text-5xl uppercase md:text-7xl">{name}</h1>
               </div>
-              <ShareButton title={name} label={dict.cat.share} copiedLabel={dict.cat.linkCopied} />
+              <div className="flex flex-wrap items-center gap-2">
+                <AdminCatEdit catId={cat.id} variant="page" />
+                <ShareButton title={name} label={dict.cat.share} copiedLabel={dict.cat.linkCopied} />
+              </div>
             </div>
             <ul className="mt-4 flex flex-wrap gap-2 text-sm">
               <li className="flex items-center rounded-md bg-paper px-3 py-1.5 ring-1 ring-line">
