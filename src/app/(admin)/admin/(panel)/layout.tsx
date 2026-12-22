@@ -7,6 +7,7 @@ import { logout } from "@/lib/actions/auth";
 const nav: Array<{ href: string; label: string; roles: Role[] }> = [
   { href: "/admin", label: "Главная", roles: ["EDITOR", "FINANCE"] },
   { href: "/admin/cats", label: "Коты", roles: ["EDITOR"] },
+  { href: "/admin/stats", label: "Статистика", roles: ["EDITOR", "FINANCE"] },
   { href: "/admin/applications", label: "Заявки", roles: ["EDITOR"] },
   { href: "/admin/finance", label: "Таблица денег", roles: ["FINANCE"] },
   { href: "/admin/donations", label: "Поступления", roles: ["FINANCE"] },

@@ -27,7 +27,7 @@ export function IpsQrPicker({ slug, amounts, labels, locale }: { slug: string | 
         <p className="text-sm font-semibold">{labels.amount}</p>
         <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={labels.amount}>
           {amounts.map((a) => (
-            <button key={a} type="button" aria-pressed={amount === a && !custom} onClick={() => { setAmount(a); setCustom(""); }} className={chip(amount === a && !custom)}>
+            <button key={a} type="button" data-track="qr_amount" data-track-label={`${a} RSD`} aria-pressed={amount === a && !custom} onClick={() => { setAmount(a); setCustom(""); }} className={chip(amount === a && !custom)}>
               {rsd(a)}
             </button>
           ))}
@@ -49,7 +49,7 @@ export function IpsQrPicker({ slug, amounts, labels, locale }: { slug: string | 
             className="mt-1 block w-40 rounded-[var(--radius-control)] border border-ink/15 bg-paper px-3 py-1.5"
           />
         </label>
-        <a href={`/api/ips-qr?${query}&download=1`} download className="mt-3 inline-block text-sm font-semibold text-brick underline underline-offset-2">
+        <a href={`/api/ips-qr?${query}&download=1`} download data-track="qr_save" data-track-label={`${amount} RSD`} className="mt-3 inline-block text-sm font-semibold text-brick underline underline-offset-2">
           {labels.save} ↓
         </a>
       </div>

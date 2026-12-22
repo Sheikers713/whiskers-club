@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { track } from "./SiteAnalytics";
 import { submitApplication, type FormState } from "@/lib/actions/applications";
 
 type Field = { name: string; label: string; multiline?: boolean; required?: boolean };
@@ -41,6 +42,10 @@ export function ApplicationForm({
   const [state, action, pending] = useActionState<FormState, FormData>(submitApplication, { status: "idle" });
   const [startedAt] = useState(() => Date.now());
   const bad = new Set(state.errors ?? []);
+
+  useEffect(() => {
+    if (state.status === "ok") track("apply", type);
+  }, [state.status, type]);
 
   if (state.status === "ok") {
     return (

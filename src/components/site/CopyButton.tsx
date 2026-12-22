@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 
-export function CopyButton({ value, label, copiedLabel }: { value: string; label: string; copiedLabel: string }) {
+/** `track` names what is copied in the site statistics (e.g. «IPS: счёт»). */
+export function CopyButton({ value, label, copiedLabel, track }: { value: string; label: string; copiedLabel: string; track?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
       type="button"
+      data-track="copy"
+      data-track-label={track}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);

@@ -8,6 +8,7 @@ import { indexingAllowed, jsonLd, ogLocale, siteUrl } from "@/lib/seo";
 import { themeCss } from "@/lib/theme";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteAnalytics } from "@/components/site/SiteAnalytics";
 
 export const dynamic = "force-dynamic";
 
@@ -87,6 +88,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
         <SiteHeader locale={locale} dict={dict} />
         <main id="main">{children}</main>
         <SiteFooter locale={locale} dict={dict} settings={settings} />
+        <SiteAnalytics />
       </body>
     </html>
   );

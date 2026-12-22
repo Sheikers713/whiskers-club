@@ -36,7 +36,7 @@ export function IpsDonate({ target, catName, settings, locale, dict }: { target:
             <dt className="text-ink-soft">{label}</dt>
             <dd className="mb-2 flex flex-wrap items-center gap-2 font-medium sm:mb-0">
               <span className="select-all break-all">{value}</span>
-              {copy && <CopyButton value={copy} label={dict.help.copy} copiedLabel={dict.help.copied} />}
+              {copy && <CopyButton value={copy} label={dict.help.copy} copiedLabel={dict.help.copied} track="IPS: счёт" />}
             </dd>
           </div>
         ))}

@@ -30,12 +30,12 @@ export async function PaymentMethods({ locale, dict, skipAccount, compact = fals
             {m.value && (
               <div className={`flex flex-wrap items-center ${compact ? "mt-2 gap-2" : "mt-3 gap-3"}`}>
                 <code className={`select-all break-all rounded-lg bg-milk ${compact ? "px-2.5 py-1 text-sm" : "px-3 py-2 text-[15px]"}`}>{m.value}</code>
-                <CopyButton value={m.value} label={dict.help.copy} copiedLabel={dict.help.copied} />
+                <CopyButton value={m.value} label={dict.help.copy} copiedLabel={dict.help.copied} track={t(m.title, "ru")} />
               </div>
             )}
             {/* Link methods (PayPal) use the second accent, so they stand apart from the main «Помочь» buttons. */}
             {m.url && (
-              <a href={m.url} target="_blank" rel="noopener" className={`${compact ? "mt-2 py-1.5" : "mt-3 py-2"} inline-block rounded-[var(--radius-control)] bg-orange px-4 text-sm font-semibold text-white hover:bg-[color-mix(in_oklab,var(--color-orange)_80%,black)]`}>
+              <a href={m.url} target="_blank" rel="noopener" data-track="outbound" data-track-label={t(m.title, "ru")} className={`${compact ? "mt-2 py-1.5" : "mt-3 py-2"} inline-block rounded-[var(--radius-control)] bg-orange px-4 text-sm font-semibold text-white hover:bg-[color-mix(in_oklab,var(--color-orange)_80%,black)]`}>
                 {dict.help.open} →
               </a>
             )}
