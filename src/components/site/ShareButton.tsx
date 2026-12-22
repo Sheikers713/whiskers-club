@@ -7,6 +7,7 @@ export function ShareButton({ title, label, copiedLabel }: { title: string; labe
   return (
     <button
       type="button"
+      data-track="share"
       onClick={async () => {
         const url = window.location.href;
         if (navigator.share) {

@@ -20,6 +20,8 @@ export function LangLinks({ locale, label }: { locale: Locale; label: string }) 
               // Keep filters and anchors (?filter=…, #donate) as well.
               e.currentTarget.href = `/${l}${rest}${window.location.search}${window.location.hash}`;
             }}
+            data-track="lang"
+            data-track-label={l}
             hrefLang={l}
             lang={l}
             aria-current={l === locale ? "true" : undefined}

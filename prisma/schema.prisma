@@ -627,3 +627,23 @@ model SystemEvent {
 
   @@index([at])
 }
+
+// Site statistics: one row per page view or tracked action on the public site
+// (src/lib/analytics.ts). No cookies and no IP addresses are stored: `visitor`
+// is a hash of IP + browser with a salt that changes every day, so the same
+// person counts once per day and can't be followed across days.
+model VisitEvent {
+  id       BigInt   @id @default(autoincrement())
+  at       DateTime @default(now())
+  visitor  String // daily hash, 16 hex chars
+  kind     String // view | copy | qr_save | share | outbound | apply | ...
+  path     String // page path without the language, e.g. /cats/garfild
+  locale   String?
+  label    String? // what was clicked or copied (outbound host, form type, ...)
+  referrer String? // host of the external page that led here (views only)
+  country  String? // two-letter code from Cloudflare
+  device   String? // mobile | tablet | desktop
+
+  @@index([at])
+  @@index([kind, at])
+}
