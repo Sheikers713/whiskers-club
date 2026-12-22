@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { notBarichWhere } from "@/lib/barich";
 import { isLocale } from "@/lib/i18n/config";
 import { fmt, getDictionary } from "@/lib/i18n/dictionary";
 import { t } from "@/lib/i18n/localized";
@@ -22,7 +23,7 @@ export default async function AdoptPage({ params }: PageProps<"/[locale]/cats/[s
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
-  const cat = await db.cat.findFirst({ where: { slug, ...publicCatWhere, status: { group: "ACTIVE" } } });
+  const cat = await db.cat.findFirst({ where: { slug, ...publicCatWhere, ...notBarichWhere, status: { group: "ACTIVE" } } });
   if (!cat) notFound();
   const name = t(cat.name, locale, cat.originalLocale);
   return (
