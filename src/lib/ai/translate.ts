@@ -16,7 +16,10 @@ const system = `You translate texts for the website of a volunteer cat rescue in
 The input is a JSON object of Russian texts. Return a JSON object {"en": {...}, "sr": {...}} with exactly the same keys.
 "en" is natural English. "sr" is natural Serbian in Latin script (ekavian).
 Cat names: give the usual spelling of the name in each language (Лаки -> Lucky / Laki).
-Keep line breaks, emoji, numbers and medical terms (FIV, FeLV, PCR). Do not add, explain or shorten anything.`;
+Keep line breaks, emoji, numbers and medical terms (FIV, FeLV, PCR). Do not add, explain or shorten anything.
+Glossary for cat texts:
+- "курдюк" / "курдючок" is the loose flap of skin and fat on a cat's lower belly (not a sheep's fat tail, not the neck).
+  en: "primordial pouch" (in casual text "belly pouch"); sr: "stomačni nabor".`;
 
 export type TranslationResult =
   | { ok: true; values: Record<TargetLocale, Record<string, string>> }
